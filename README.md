@@ -4,16 +4,17 @@ Source for [redthom.dev](https://redthom.dev), the personal site of Blake Smith.
 
 Plain HTML and CSS, no framework and no build step. Served by Cloudflare Workers static assets.
 
+## Status
+
+Placeholder while the site is rebuilt from scratch: `public/index.html` holds only name, school and contact info, with inline styles. The previous design is in git history (commit `80cdf0f`).
+
 ## Layout
 
 ```
 public/            everything that gets served
-  index.html       the page
+  index.html       the page (self-contained)
   404.html         served for unknown paths (not_found_handling: "404-page")
-  styles.css       light theme by default, dark via prefers-color-scheme
   _headers         response headers (not served)
-  assets/fonts/    Inter and JetBrains Mono, Latin subset, self-hosted (SIL OFL, licenses alongside)
-  assets/img/      Triplo gameplay clip and poster frame
 wrangler.jsonc     Cloudflare config
 ```
 
@@ -35,14 +36,3 @@ npx wrangler dev
 
 Pushing to `main` deploys automatically through the Cloudflare Workers Git integration.
 Manual deploy: `npx wrangler deploy`.
-
-## Updating
-
-- **Résumé:** put `resume.pdf` in `public/`, then uncomment the résumé link in `index.html` (search for `resume.pdf`).
-- **New project:** copy the `<article class="project">` block in `index.html`. The card layout stacks automatically.
-- **Cached assets:** files under `/assets/` are cached for a year. Give a changed file a new name (e.g. `triplo-two-turns-v2.mp4`) rather than overwriting it.
-
-## Credits
-
-Triplo is a board game designed by Viktor Bautista i Roca; the project shown here is an independent implementation of it in Odin.
-Fonts: [Inter](https://github.com/rsms/inter) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1.
